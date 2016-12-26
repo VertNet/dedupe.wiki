@@ -27,6 +27,8 @@ The whole process of this API is divided into two parts: service initialization 
 <a name="service-initialization"></a>
 ## Service initialization
 
+Main document: [https://github.com/VertNet/dedupe/wiki/1.-Service-initialization](https://github.com/VertNet/dedupe/wiki/1.-Service-initialization)
+
 Handled by the `dedupe.DedupeAPI` module, this first part is in charge of taking the file and associated parameters from the user's request, parse them, store the file in Google Cloud Storage and launch the workers that will do the actual job.
 
 <a name="file-parsing"></a>
