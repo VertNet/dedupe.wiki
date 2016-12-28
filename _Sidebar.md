@@ -22,7 +22,7 @@
 [content]: https://github.com/VertNet/dedupe/wiki/Content-type-header
 [parameters]: https://github.com/VertNet/dedupe/wiki/Parameters
 [actions]: https://github.com/VertNet/dedupe/wiki/Actions
-[process]https://github.com/VertNet/dedupe/wiki/Process
+[process]: https://github.com/VertNet/dedupe/wiki/Process
 [init]: https://github.com/VertNet/dedupe/wiki/1.-Service-initialization
 [parsing]: https://github.com/VertNet/dedupe/wiki/2.-File-parsing
 [dev-notes-1]: https://github.com/VertNet/dedupe/wiki/Dev-Notes-1
