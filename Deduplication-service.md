@@ -4,10 +4,11 @@ Deduplication service
 <!-- MarkdownTOC -->
 
 1. [Introduction](#introduction)
-1. [Process](#process)
-    1. [Service initialization](#service-initialization)
-    1. [File parsing](#file-parsing)
+1. [Request example](#request-example)
 1. [Location and version](#location-and-version)
+1. [Limitations](#limitations)
+    1. [Request method](#request-method)
+    1. [Request size](#request-size)
 1. [Bugs and feedback](#bugs-and-feedback)
 
 <!-- /MarkdownTOC -->
@@ -19,29 +20,33 @@ The `dedupe` method of the API offers a way of detecting several types of duplic
 
 This method works asynchronously, meaning that the API returns almost as soon as the file has been uploaded to the server and lets the hard work for background threads. Notifications of results are later delivered via email to the user.
 
-<a name="process"></a>
-# Process
+<a name="request-example"></a>
+# Request example
 
-The whole process of this API is divided into two parts: service initialization and file parsing.
+This is a typical request sending a small file via cURL.
 
-<a name="service-initialization"></a>
-## Service initialization
-
-Main document: [https://github.com/VertNet/dedupe/wiki/1.-Service-initialization](https://github.com/VertNet/dedupe/wiki/1.-Service-initialization)
-
-Handled by the `dedupe.DedupeAPI` module, this first part is in charge of taking the file and associated parameters from the user's request, parse them, store the file in Google Cloud Storage and launch the workers that will do the actual job.
-
-<a name="file-parsing"></a>
-## File parsing
-
-Main document: [https://github.com/VertNet/dedupe/wiki/2.-File-parsing](https://github.com/VertNet/dedupe/wiki/2.-File-parsing)
-
-This second part, which runs asynchronously, is in charge of actually parsing the file in search for duplicates, and of preparing the requested output.
+```bash
+curl -X POST -H "Content-Type: text/csv" --data-binary @file.csv http://<service_url>/api/<version>/dedupe?action=remove&duplicates=strict&email=foo@bar.baz&id=occurrenceid
+```
 
 <a name="location-and-version"></a>
 # Location and version
 
 See the [documentation home page](http://www.github.com/VertNet/dedupe/wiki) for information on the current URL to access the service.
+
+<a name="limitations"></a>
+# Limitations
+
+<a name="request-method"></a>
+## Request method
+
+Only `POST` methods are allowed. `GET` isn't designed to send large content, and any other method doesn't really make sense in this context.
+
+<a name="request-size"></a>
+## Request size
+
+[According to the Google App Engine docs](https://cloud.google.com/appengine/docs/python/how-requests-are-handled#Python_Quotas_and_limits), there is a 32Mb limit on request size. So, files larger than 32Mb will fail.
+
 
 <a name="bugs-and-feedback"></a>
 # Bugs and feedback
