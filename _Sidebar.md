@@ -5,8 +5,9 @@
 1. [Content-type header][content]
 1. [Parameters][parameters]
 1. [Actions][actions]
-1. [Service initialization][init]
-1. [File parsing][parsing]
+1. [Process][process]
+    1. [Service initialization][init]
+    1. [File parsing][parsing]
 
 **Dev notes**
 
@@ -21,6 +22,7 @@
 [content]: https://github.com/VertNet/dedupe/wiki/Content-type-header
 [parameters]: https://github.com/VertNet/dedupe/wiki/Parameters
 [actions]: https://github.com/VertNet/dedupe/wiki/Actions
+[process]https://github.com/VertNet/dedupe/wiki/Process
 [init]: https://github.com/VertNet/dedupe/wiki/1.-Service-initialization
 [parsing]: https://github.com/VertNet/dedupe/wiki/2.-File-parsing
 [dev-notes-1]: https://github.com/VertNet/dedupe/wiki/Dev-Notes-1
