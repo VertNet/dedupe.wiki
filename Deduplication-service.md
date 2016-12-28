@@ -34,6 +34,8 @@ Handled by the `dedupe.DedupeAPI` module, this first part is in charge of taking
 <a name="file-parsing"></a>
 ## File parsing
 
+Main document: [https://github.com/VertNet/dedupe/wiki/2.-File-parsing](https://github.com/VertNet/dedupe/wiki/2.-File-parsing)
+
 This second part, which runs asynchronously, is in charge of actually parsing the file in search for duplicates, and of preparing the requested output.
 
 <a name="location-and-version"></a>
